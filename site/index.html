@@ -77,6 +77,19 @@ section.s{padding:110px 0}
 .tone{height:190px;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px}
 .tone b{font-size:12px;font-weight:700}.tone.base{outline:3px solid var(--navy);outline-offset:3px}
 @media(max-width:700px){.palg{grid-template-columns:1fr}.tone{height:56px;flex-direction:row;justify-content:space-between;align-items:center}.palbox{padding:26px 20px}}
+.vids{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:40px}
+.vids video{width:100%;height:520px;object-fit:cover;border-radius:20px;background:#0A1F44;display:block}
+figure{margin:0;position:relative}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px;display:flex;align-items:center;gap:10px}
+.lb{display:inline-block;background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px}
+.lb.dp{background:var(--blue)}
+.pair figure .lb{position:absolute;left:14px;top:14px}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-radius:20px;overflow:hidden}
+.pair img{width:100%;height:340px;object-fit:cover;display:block}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.gal img{width:100%;height:300px;object-fit:cover;border-radius:20px;display:block}
+@media(max-width:900px){.vids,.pairs,.gal{grid-template-columns:1fr}.vids video{height:420px}.pair img{height:240px}}
 /* DEPOIMENTOS */
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
 .q{background:#fff;border-radius:20px;padding:30px;border:1px solid var(--line)}
@@ -109,7 +122,7 @@ footer.f .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
 <text font-family="Manrope,sans-serif" font-size="7.6" font-weight="700" letter-spacing="2.9" fill="currentColor" stroke="none"><textPath href="#cpN">ALBERIS • PINTURA • ALTO PADRÃO •</textPath></text>
 <text x="50" y="58" text-anchor="middle" font-family="Playfair Display,DejaVu Serif,serif" font-weight="500" font-style="italic" font-size="24" fill="currentColor" stroke="none">AP</text>
 <path d="M38 64C46 61 54 61 62 63" stroke-width="1.8" stroke-linecap="round"/></svg><span>ALBERIS<small>PINTURA ALTO PADRÃO</small></span></a>
-  <ul><li><a href="#servicos">Serviços</a></li><li><a href="#diferenciais">Diferenciais</a></li><li><a href="#depoimentos">Clientes</a></li><li><a href="#faq">Dúvidas</a></li></ul>
+  <ul><li><a href="#servicos">Serviços</a></li><li><a href="#trabalhos">Trabalhos</a></li><li><a href="#diferenciais">Diferenciais</a></li><li><a href="#depoimentos">Clientes</a></li><li><a href="#faq">Dúvidas</a></li></ul>
   <a class="btn btn-w" style="padding:12px 20px" href="#contato">Orçamento</a>
 </div></nav>
 
@@ -174,6 +187,24 @@ footer.f .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     <div class="palg" id="palg"></div>
     <a class="btn btn-b" style="margin-top:22px" href="https://wa.me/5511914380812?text=Ol%C3%A1!%20Gostei%20de%20uma%20cor%20do%20site%20e%20quero%20um%20or%C3%A7amento.">Quero essa cor no meu ambiente →</a>
   </div></div>
+</div></section>
+
+<section class="s" id="trabalhos" style="padding-top:20px"><div class="wrap">
+  <div class="tag">Trabalhos realizados</div><h2>Do preparo ao acabamento.</h2>
+  <p style="color:var(--muted);max-width:600px">Fotos e vídeos reais de um apartamento pintado pela equipe: massa corrida, correção das paredes e pintura final.</p>
+  <div class="vids">
+    <figure><video src="media/video-antes.mp4" poster="media/poster-antes.jpg" controls muted playsinline preload="none"></video><figcaption><span class="lb">Antes</span>Sala na fase de preparo, com massa e correções</figcaption></figure>
+    <figure><video src="media/video-depois.mp4" poster="media/poster-depois.jpg" controls muted playsinline preload="none"></video><figcaption><span class="lb dp">Depois</span>Sala e corredor finalizados</figcaption></figure>
+  </div>
+  <div class="pairs">
+    <div class="pair"><figure><img src="media/antes-parede.jpg" alt="Parede antes da pintura, com marcas de massa" loading="lazy"><span class="lb">Antes</span></figure><figure><img src="media/depois-porta.jpg" alt="Mesma parede pintada em verde, ao lado da porta" loading="lazy"><span class="lb dp">Depois</span></figure></div>
+    <div class="pair"><figure><img src="media/antes-canto-janela.jpg" alt="Quarto antes da pintura, paredes com remendos" loading="lazy"><span class="lb">Antes</span></figure><figure><img src="media/depois-quarto-janela.jpg" alt="Quarto finalizado em verde suave com janela" loading="lazy"><span class="lb dp">Depois</span></figure></div>
+  </div>
+  <div class="gal">
+    <figure><img src="media/processo-pintura.jpg" alt="Parede recebendo a primeira demão de tinta verde" loading="lazy"><figcaption>Primeira demão</figcaption></figure>
+    <figure><img src="media/depois-parede.jpg" alt="Parede inteira pintada, acabamento uniforme" loading="lazy"><figcaption>Acabamento uniforme</figcaption></figure>
+    <figure><img src="media/depois-canto-janela.jpg" alt="Canto do quarto com janela, pintura finalizada" loading="lazy"><figcaption>Recortes limpos</figcaption></figure>
+  </div>
 </div></section>
 
 <section class="s" id="depoimentos" style="padding-top:20px"><div class="wrap">
