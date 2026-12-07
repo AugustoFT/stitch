@@ -97,6 +97,12 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px;display:flex;align-
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
 .gal img{width:100%;height:300px;object-fit:cover;border-radius:20px;display:block}
 @media(max-width:900px){.vids,.pairs,.gal{grid-template-columns:1fr}.vids video{height:420px}.pair img{height:240px}.bawrap{height:320px}}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.ptab{font:inherit;font-weight:700;font-size:14px;padding:12px 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.ptab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ppane{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ppane[hidden]{display:none}
+.ppane img{width:100%;height:320px;object-fit:cover;border-radius:18px;display:block}
 /* DEPOIMENTOS */
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
 .q{background:#fff;border-radius:20px;padding:30px;border:1px solid var(--line)}
@@ -213,6 +219,11 @@ footer.f .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     <figure><img src="media/depois-quarto-janela.jpg" alt="Quarto finalizado em verde suave com janela" loading="lazy"><figcaption>Quarto finalizado</figcaption></figure>
     <figure><img src="media/depois-canto-janela.jpg" alt="Canto do quarto com janela, pintura finalizada" loading="lazy"><figcaption>Recortes limpos</figcaption></figure>
   </div>
+
+  <h3 style="font-size:26px;font-weight:800;margin:56px 0 6px">Mais trabalhos</h3>
+  <p style="color:var(--muted);margin-bottom:18px">Acabamentos especiais, espaços comerciais e madeira.</p>
+  <div class="ptabs" role="tablist"><button class="ptab on" role="tab" aria-selected="true" data-t="cimento">Cimento queimado</button><button class="ptab" role="tab" aria-selected="false" data-t="comercial">Ambientes comerciais</button><button class="ptab" role="tab" aria-selected="false" data-t="verniz">Envernizamento</button></div>
+  <div class="ppane" data-p="cimento"><img src="media/cimento-parede.jpg" alt="Parede em cimento queimado com prateleiras" loading="lazy"><img src="media/cimento-textura.jpg" alt="Textura do cimento queimado" loading="lazy"><img src="media/cimento-detalhe.jpg" alt="Detalhe do acabamento em cimento queimado" loading="lazy"></div><div class="ppane" data-p="comercial" hidden><img src="media/comercial-sala.jpg" alt="Sala comercial com parede de destaque" loading="lazy"><img src="media/comercial-recepcao.jpg" alt="Parede cinza em recepção comercial" loading="lazy"><img src="media/comercial-parede.jpg" alt="Parede lisa em escritório" loading="lazy"></div><div class="ppane" data-p="verniz" hidden><img src="media/verniz-porta.jpg" alt="Porta de madeira envernizada" loading="lazy"><img src="media/verniz-porta-2.jpg" alt="Porta de madeira envernizada vista lateral" loading="lazy"><img src="media/verniz-banco.jpg" alt="Banco de madeira envernizado" loading="lazy"><img src="media/verniz-mesa.jpg" alt="Mesa de madeira envernizada" loading="lazy"></div>
 </div></section>
 
 <section class="s" id="depoimentos" style="padding-top:20px"><div class="wrap">
@@ -281,6 +292,7 @@ document.getElementById('cprev').onclick=()=>go(-1);document.getElementById('cne
 car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
 }
 document.querySelectorAll('.bawrap input').forEach(r=>{const w=r.parentElement;r.addEventListener('input',()=>w.style.setProperty('--p',r.value+'%'))});
+document.querySelectorAll('.ptab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ptab').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});document.querySelectorAll('.ppane').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t)});
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
