@@ -83,13 +83,20 @@ figure{margin:0;position:relative}
 figcaption{font-size:14px;color:var(--muted);margin-top:10px;display:flex;align-items:center;gap:10px}
 .lb{display:inline-block;background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px}
 .lb.dp{background:var(--blue)}
+.bawrap{position:relative;border-radius:20px;overflow:hidden;height:420px;--p:50%}
+.bawrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bab{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.bah{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.bah::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:18px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.bawrap .lb{position:absolute;top:14px;z-index:2}
+.bawrap input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
 .pair figure .lb{position:absolute;left:14px;top:14px}
 .pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-radius:20px;overflow:hidden}
 .pair img{width:100%;height:340px;object-fit:cover;display:block}
-.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
 .gal img{width:100%;height:300px;object-fit:cover;border-radius:20px;display:block}
-@media(max-width:900px){.vids,.pairs,.gal{grid-template-columns:1fr}.vids video{height:420px}.pair img{height:240px}}
+@media(max-width:900px){.vids,.pairs,.gal{grid-template-columns:1fr}.vids video{height:420px}.pair img{height:240px}.bawrap{height:320px}}
 /* DEPOIMENTOS */
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
 .q{background:#fff;border-radius:20px;padding:30px;border:1px solid var(--line)}
@@ -197,12 +204,13 @@ footer.f .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12p
     <figure><video src="media/video-depois.mp4" poster="media/poster-depois.jpg" controls muted playsinline preload="none"></video><figcaption><span class="lb dp">Depois</span>Sala e corredor finalizados</figcaption></figure>
   </div>
   <div class="pairs">
-    <div class="pair"><figure><img src="media/antes-parede.jpg" alt="Parede antes da pintura, com marcas de massa" loading="lazy"><span class="lb">Antes</span></figure><figure><img src="media/depois-porta.jpg" alt="Mesma parede pintada em verde, ao lado da porta" loading="lazy"><span class="lb dp">Depois</span></figure></div>
-    <div class="pair"><figure><img src="media/antes-canto-janela.jpg" alt="Quarto antes da pintura, paredes com remendos" loading="lazy"><span class="lb">Antes</span></figure><figure><img src="media/depois-quarto-janela.jpg" alt="Quarto finalizado em verde suave com janela" loading="lazy"><span class="lb dp">Depois</span></figure></div>
+    <figure class="ba"><div class="bawrap"><img src="media/depois-corredor.jpg" alt="Corredor de entrada depois" loading="lazy"><div class="bab"><img src="media/antes-corredor.jpg" alt="Corredor de entrada antes" loading="lazy"></div><span class="lb" style="left:14px">Antes</span><span class="lb dp" style="right:14px;left:auto">Depois</span><div class="bah"></div><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois: Corredor de entrada"></div><figcaption>Corredor de entrada · arraste para comparar</figcaption></figure>
+    <figure class="ba"><div class="bawrap"><img src="media/depois-espelho.jpg" alt="Parede do espelho depois" loading="lazy"><div class="bab"><img src="media/antes-espelho.jpg" alt="Parede do espelho antes" loading="lazy"></div><span class="lb" style="left:14px">Antes</span><span class="lb dp" style="right:14px;left:auto">Depois</span><div class="bah"></div><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois: Parede do espelho"></div><figcaption>Parede do espelho · arraste para comparar</figcaption></figure>
   </div>
   <div class="gal">
     <figure><img src="media/processo-pintura.jpg" alt="Parede recebendo a primeira demão de tinta verde" loading="lazy"><figcaption>Primeira demão</figcaption></figure>
     <figure><img src="media/depois-parede.jpg" alt="Parede inteira pintada, acabamento uniforme" loading="lazy"><figcaption>Acabamento uniforme</figcaption></figure>
+    <figure><img src="media/depois-quarto-janela.jpg" alt="Quarto finalizado em verde suave com janela" loading="lazy"><figcaption>Quarto finalizado</figcaption></figure>
     <figure><img src="media/depois-canto-janela.jpg" alt="Canto do quarto com janela, pintura finalizada" loading="lazy"><figcaption>Recortes limpos</figcaption></figure>
   </div>
 </div></section>
@@ -272,6 +280,7 @@ const go=d=>car.scrollBy({left:d*step()*2,behavior:matchMedia('(prefers-reduced-
 document.getElementById('cprev').onclick=()=>go(-1);document.getElementById('cnext').onclick=()=>go(1);
 car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
 }
+document.querySelectorAll('.bawrap input').forEach(r=>{const w=r.parentElement;r.addEventListener('input',()=>w.style.setProperty('--p',r.value+'%'))});
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
