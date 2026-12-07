@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pintura Alto Padrão · Guarulhos e São Paulo</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2A5BFF;--blue2:#0B2E9E;--navy:#0A1F44;--paper:#F6F4EF;--muted:#5b6475;--line:#e4e1d8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--navy);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.tag{font-size:12px;letter-spacing:.28em;font-weight:500;color:var(--blue);text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:12px 0 18px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:700;font-size:15px;transition:.25s}
+.btn-w{background:#fff;color:var(--navy)}.btn-w:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.btn-o{border:1.5px solid rgba(255,255,255,.5);color:#fff}.btn-o:hover{background:rgba(255,255,255,.1)}
+.btn-b{background:var(--blue);color:#fff}.btn-b:hover{background:var(--blue2)}
+/* NAV */
+nav{position:absolute;inset:0 0 auto;z-index:5;color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em}
+.brand svg{width:34px}
+.brand small{display:block;font-weight:400;font-size:10px;letter-spacing:.3em;opacity:.75}
+nav ul{display:flex;gap:32px;list-style:none;font-size:14px;font-weight:500}
+nav ul a{opacity:.85}nav ul a:hover{opacity:1}
+/* HERO: amostra de tinta */
+.hero{position:relative;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:170px 0 190px;overflow:hidden}
+.hero h1{font-size:clamp(42px,6.4vw,84px);font-weight:800;letter-spacing:-.03em;line-height:1.02;max-width:880px}
+.hero h1 em{font-style:normal;color:#BFD0FF}
+.hero p{max-width:560px;font-size:18px;opacity:.85;margin:26px 0 38px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.chip{position:absolute;right:28px;top:120px;text-align:right;font-size:12px;letter-spacing:.25em;opacity:.8}
+.chip b{display:block;font-size:22px;letter-spacing:.06em;opacity:1}
+.drip{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:120px}
+.stats{display:flex;gap:54px;margin-top:64px;flex-wrap:wrap}
+.stats b{font-size:34px;font-weight:800;display:block}.stats span{font-size:13px;opacity:.75}
+/* SECTIONS */
+section.s{padding:110px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px 30px;position:relative;overflow:hidden;transition:.3s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(10,31,68,.1);border-color:transparent}
+.svc .sw{width:46px;height:46px;border-radius:12px;margin-bottom:24px}
+.svc h3{font-size:20px;font-weight:800;margin-bottom:8px}
+.svc p{color:var(--muted);font-size:15px}
+.svc .n{position:absolute;right:26px;top:28px;font-size:12px;letter-spacing:.2em;color:#a3a9b6}
+/* DIFERENCIAIS */
+.dark{background:var(--navy);color:#fff}
+.split{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:start}
+.dark .lead{color:#AFC0E3;font-size:17px}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.1);border-radius:20px;overflow:hidden}
+.diff div{background:var(--navy);padding:34px 30px}
+.diff b{display:block;font-size:13px;letter-spacing:.2em;color:#7FA6FF;margin-bottom:14px}
+.diff h4{font-size:19px;margin-bottom:6px}.diff p{color:#AFC0E3;font-size:14.5px}
+/* PALETA (toque criativo) */
+.palette{display:flex;height:150px;border-radius:20px;overflow:hidden;margin-top:50px}
+.palette div{flex:1;display:flex;align-items:flex-end;padding:16px;font-size:12px;letter-spacing:.12em;color:#fff;transition:flex .4s;cursor:default}
+.palette div:hover{flex:2.4}
+.palette div.l{color:var(--navy)}
+/* DEPOIMENTOS */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.q{background:#fff;border-radius:20px;padding:30px;border:1px solid var(--line)}
+.q .st{color:var(--blue);letter-spacing:3px;margin-bottom:14px}
+.q p{font-size:15.5px;margin-bottom:22px}
+.q footer{font-size:13px;color:var(--muted)}.q footer b{color:var(--navy)}
+/* FAQ */
+details{border-bottom:1px solid var(--line);padding:24px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--blue);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:12px;max-width:720px}
+/* CONTATO */
+.contact{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-radius:28px;padding:70px;display:grid;grid-template-columns:1.3fr 1fr;gap:50px;position:relative;overflow:hidden}
+.contact ul{list-style:none;display:grid;gap:18px}
+.contact li small{display:block;font-size:11px;letter-spacing:.25em;opacity:.7}
+.contact li{font-weight:600;font-size:16px}
+footer.f{padding:40px 0;font-size:13px;color:var(--muted)}
+footer.f .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.wa{position:fixed;right:24px;bottom:24px;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:9}
+.wa svg{width:30px;fill:#fff}
+.reveal{opacity:0;transform:translateY(24px);transition:.8s}.reveal.on{opacity:1;transform:none}
+@media(max-width:900px){nav ul{display:none}.grid3,.quotes,.split,.contact,.diff{grid-template-columns:1fr}.contact{padding:40px 28px}.chip{display:none}}
+</style></head><body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#"><svg viewBox="0 0 60 50" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 44V20L30 4 54 20"/><path d="M18 40C30 34 42 33 56 26" stroke-width="4"/><path d="M14 44C26 39 38 38 50 34" opacity=".55"/></svg><span>PINTURA<small>ALTO PADRÃO</small></span></a>
+  <ul><li><a href="#servicos">Serviços</a></li><li><a href="#diferenciais">Diferenciais</a></li><li><a href="#depoimentos">Clientes</a></li><li><a href="#faq">Dúvidas</a></li></ul>
+  <a class="btn btn-w" style="padding:12px 20px" href="#contato">Orçamento</a>
+</div></nav>
+
+<header class="hero">
+  <div class="chip"><b>Nº 001</b>AZUL CONFIANÇA</div>
+  <div class="wrap">
+    <div class="tag" style="color:#BFD0FF">Guarulhos · São Paulo e região</div>
+    <h1 style="margin-top:18px">Acabamento impecável. <em>Sem sujeira, sem atraso.</em></h1>
+    <p>Pintura residencial e comercial de alto padrão, com preparação rigorosa, tintas premium e técnica refinada para quem exige o melhor.</p>
+    <div class="cta">
+      <a class="btn btn-w" href="https://wa.me/5511925533824?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento.">Pedir orçamento no WhatsApp →</a>
+      <a class="btn btn-o" href="#servicos">Ver serviços</a>
+    </div>
+    <div class="stats"><div><b>2 anos</b><span>de garantia na aplicação</span></div><div><b>5–10 dias</b><span>apto de 2 dormitórios</span></div><div><b>Seg–Sáb</b><span>das 8h às 20h</span></div></div>
+  </div>
+  <svg class="drip" viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#F6F4EF" d="M0 60C120 48 240 74 380 62S640 40 780 58 1040 78 1180 60 1360 44 1440 56V120H0Z"/><path fill="#F6F4EF" d="M1010 74v-2c0 0 0 0 0 0"/></svg>
+</header>
+
+<section class="s" id="servicos"><div class="wrap">
+  <div class="tag">Serviços</div>
+  <h2>Cada parede é um projeto.</h2>
+  <p style="color:var(--muted);max-width:560px">Da casa à fachada, do escritório à garagem: um padrão de acabamento só.</p>
+  <div class="grid3">
+    <div class="svc reveal"><span class="n">01</span><div class="sw" style="background:#2A5BFF"></div><h3>Residencial</h3><p>Paredes, tetos, portas e detalhes, em acabamento liso, fosco ou acetinado.</p></div>
+    <div class="svc reveal"><span class="n">02</span><div class="sw" style="background:#0A1F44"></div><h3>Comercial e corporativa</h3><p>Lojas, escritórios e clínicas, com o mínimo de interrupção na sua rotina.</p></div>
+    <div class="svc reveal"><span class="n">03</span><div class="sw" style="background:linear-gradient(135deg,#9aa1ad,#cfd3da)"></div><h3>Texturas e efeitos</h3><p>Grafiato, cimento queimado, marmorato e acabamentos decorativos.</p></div>
+    <div class="svc reveal"><span class="n">04</span><div class="sw" style="background:#6C8DFF"></div><h3>Epóxi e pisos</h3><p>Revestimento de alta resistência para garagens e áreas técnicas.</p></div>
+    <div class="svc reveal"><span class="n">05</span><div class="sw" style="background:#0B2E9E"></div><h3>Fachadas</h3><p>Tintas elastoméricas que protegem contra chuva, sol e umidade.</p></div>
+    <div class="svc reveal"><span class="n">06</span><div class="sw" style="background:#BFD0FF"></div><h3>Recuperação</h3><p>Tratamento de trincas, mofo e infiltração, e envernizamento de portas de madeira.</p></div>
+  </div>
+</div></section>
+
+<section class="s dark" id="diferenciais"><div class="wrap split">
+  <div><div class="tag" style="color:#7FA6FF">Por que nós</div><h2>O que não aparece na foto é o que faz a diferença.</h2><p class="lead">Pontualidade, limpeza e atendimento consultivo do primeiro contato até a entrega.</p></div>
+  <div class="diff">
+    <div><b>01</b><h4>Preparação rigorosa</h4><p>Lixamento, selador e tratamento de trincas antes da primeira demão.</p></div>
+    <div><b>02</b><h4>Consultoria de cores</h4><p>Paleta pensada para a luz e o estilo do seu ambiente.</p></div>
+    <div><b>03</b><h4>Prazo cumprido</h4><p>Data de início e fim combinadas. Sem surpresas.</p></div>
+    <div><b>04</b><h4>Limpo e organizado</h4><p>Móveis, pisos e esquadrias protegidos. Entrega pronta para usar.</p></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <div class="tag">Consultoria de cores</div><h2>Passe o mouse e escolha a sua.</h2>
+  <div class="palette">
+    <div style="background:#0A1F44">MARINHO</div><div style="background:#0B2E9E">COBALTO</div><div style="background:#2A5BFF">AZUL CONFIANÇA</div><div style="background:#6C8DFF">CÉU</div><div class="l" style="background:#BFD0FF">NÉVOA</div><div class="l" style="background:#fff">GELO</div>
+  </div>
+</div></section>
+
+<section class="s" id="depoimentos" style="padding-top:20px"><div class="wrap">
+  <div class="tag">Clientes</div><h2>Quem já pintou com a gente.</h2>
+  <div class="quotes">
+    <div class="q reveal"><div class="st">★★★★★</div><p>“Repintaram o apartamento antes da mudança e prepararam tudo do zero. Ficou impecável.”</p><footer><b>Mariana C.</b> · Vila Augusta</footer></div>
+    <div class="q reveal"><div class="st">★★★★★</div><p>“Pintaram a clínica num fim de semana, sem poeira e sem atrapalhar. Ainda ajudaram na cor.”</p><footer><b>Rafael T.</b> · Centro</footer></div>
+    <div class="q reveal"><div class="st">★★★★★</div><p>“A fachada descascava por umidade. Um ano depois, continua perfeita.”</p><footer><b>Patrícia S.</b> · Macedo</footer></div>
+  </div>
+</div></section>
+
+<section class="s" id="faq" style="padding-top:20px"><div class="wrap" style="max-width:860px">
+  <div class="tag">Dúvidas</div><h2>Perguntas frequentes</h2>
+  <details open><summary>Quais regiões vocês atendem?</summary><p>Guarulhos e região metropolitana de São Paulo, incluindo Vila Augusta, Centro, Macedo e Parque Cecap.</p></details>
+  <details><summary>Quanto tempo leva?</summary><p>Um apartamento de 2 dormitórios leva de 5 a 10 dias úteis, conforme a preparação e o acabamento.</p></details>
+  <details><summary>Vocês fornecem a tinta?</summary><p>Podemos incluir tintas premium no orçamento, ou você pode fornecer o material.</p></details>
+  <details><summary>Tem garantia?</summary><p>Até 2 anos contra descascamento, manchas ou falhas de aplicação, mediante avaliação técnica.</p></details>
+  <details><summary>Preciso tirar os móveis?</summary><p>Não necessariamente. Protegemos móveis e pisos; peças grandes podem precisar ser afastadas das paredes.</p></details>
+  <details><summary>Quais formas de pagamento?</summary><p>Cartão de crédito, débito, dinheiro e Pix.</p></details>
+</div></section>
+
+<section class="s" id="contato" style="padding-top:20px"><div class="wrap">
+  <div class="contact">
+    <div><div class="tag" style="color:#BFD0FF">Orçamento sem compromisso</div><h2>Vamos dar cor ao seu projeto?</h2><p style="opacity:.85;margin-bottom:30px">Mande fotos do ambiente pelo WhatsApp e receba uma proposta.</p><a class="btn btn-w" href="https://wa.me/5511925533824">Chamar no WhatsApp →</a></div>
+    <ul>
+      <li><small>TELEFONE</small>(11) 9 2553-3824</li>
+      <li><small>INSTAGRAM</small>@pintorsaopaulo</li>
+      <li><small>ENDEREÇO</small>Rua Araua, 364 · Parque Jandaia, Guarulhos/SP</li>
+      <li><small>HORÁRIO</small>Seg a Sáb, 8h às 20h</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="f"><div class="wrap"><span>© 2026 Pintura Alto Padrão · Guarulhos/SP</span><span>Nº 001 · Azul Confiança</span></div></footer>
+<a class="wa" href="https://wa.me/5511925533824" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg></a>
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body></html>
